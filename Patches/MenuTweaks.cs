@@ -12,23 +12,26 @@ namespace NANDTweaks.Patches
     {
         private static GameObject saveSlotUILabel;
         private static TextMesh saveSlotUILabelText;
+        private static string labelText = "";
 
-        [HarmonyPatch(typeof(BackupSavesListUI))]
+/*        [HarmonyPatch(typeof(BackupSavesListUI))]
         internal class BackupSavesListUIPatches
         {
             [HarmonyPatch("Update")]
-            [HarmonyPostfix] private static void Postfix(BackupSavesListUI __instance, int ___showingListFor)
+            [HarmonyPostfix]
+            private static void Postfix(BackupSavesListUI __instance, int ___showingListFor)
             {
-                if (___showingListFor % 6 == 1 && __instance.list.gameObject.activeInHierarchy)
+                saveSlotUILabelText.text = labelText;
+*//*                if (___showingListFor % 6 == 1 && __instance.list.gameObject.activeInHierarchy)
                 {
                     saveSlotUILabel.SetActive(value: false);
                 }
                 else
                 {
                     saveSlotUILabel.SetActive(value: true);
-                }
+                }*//*
             }
-        }
+        }*/
         // saves menu labels: "new game" / "continue"
         [HarmonyPatch(typeof(StartMenu))]
         internal class StartMenuPatches
@@ -49,7 +52,7 @@ namespace NANDTweaks.Patches
                     saveSlotUILabelText.fontSize = 80;
                     saveSlotUILabelText.fontStyle = FontStyle.Bold;
                     //saveSlotUILabelText.anchor = TextAnchor.LowerCenter;
-
+                    saveSlotUILabel.GetComponent<Renderer>().material.renderQueue = 2000;
                     //saveSlotUIText.GetComponent<TextMesh>().text = "choose save slot";
                     saveSlotUIText.transform.localPosition = new Vector3(0f, 2.125f, 0f);
                     saveSlotUIText.GetComponent<TextMesh>().lineSpacing = 0.8f;
@@ -61,15 +64,19 @@ namespace NANDTweaks.Patches
             [HarmonyPostfix]
             public static void SlotMenuPatch(StartMenu __instance, bool ___selectedContinue)
             {
+                labelText = ___selectedContinue ? "Continue" : "New Game";
+                saveSlotUILabelText.text = labelText;
                 //saveSlotUILabelText.text =
-                if (___selectedContinue == true)
+/*                if (___selectedContinue == true)
                 {
                     saveSlotUILabelText.text = "Continue";
+                    //Debug.Log("changing text to 'Continue'. text = " + saveSlotUILabelText.text);
                 }
                 else
                 {
                     saveSlotUILabelText.text = "New Game";
-                }
+                    //Debug.Log("changing text to 'New Game'. text = " + saveSlotUILabelText.text);
+                }*/
             }
         }
     }
