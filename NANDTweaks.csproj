@@ -153,6 +153,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="ConfigurationManagerAttributes.cs" />
+    <Compile Include="Patches\AnchorThrow.cs" />
     <Compile Include="Patches\BoatDamagePatches.cs" />
     <Compile Include="Patches\BoatListCreator.cs" />
     <Compile Include="Patches\BoxLabels.cs" />
@@ -169,6 +170,7 @@
     <Compile Include="Patches\ElixirTextPatches.cs" />
     <Compile Include="Patches\MenuTweaks.cs" />
     <Compile Include="Patches\NoOutlinePatch.cs" />
+    <Compile Include="Patches\PlayerCrouchingPatch.cs" />
     <Compile Include="Patches\PortOfficePatches.cs" />
     <Compile Include="Patches\RecoveryMooringsColorPatch.cs" />
     <Compile Include="Patches\SaveLoadPatches.cs" />
@@ -185,8 +187,6 @@
     <Compile Include="Scripts\MatLoader.cs" />
     <Compile Include="Patches\MenuModder.cs" />
     <Compile Include="Scripts\SaveLoader.cs" />
-    <Compile Include="Scripts\ShipItemMoveOnAltActivate.cs" />
-    <Compile Include="Scripts\ShipItemRotateOnAltActivate.cs" />
     <Compile Include="Patches\ShipyardInfoPatches.cs" />
     <Compile Include="Patches\StoreFoodPatches.cs" />
     <Compile Include="Scripts\Shotter.cs" />

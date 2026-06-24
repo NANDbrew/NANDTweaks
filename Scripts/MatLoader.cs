@@ -10,8 +10,8 @@ namespace NANDTweaks.Scripts
         public static Texture2D labelsTex;
         public static string firstTry;
         public static string secondTry;
-        public static string maskPath;
-        public static string maskPathsm;
+        //public static string maskPath;
+        //public static string maskPathsm;
 
         public static void Start()
         {
