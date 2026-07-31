@@ -2,8 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using UnityEngine;
 
 namespace NANDTweaks.Patches
 {
@@ -21,11 +20,11 @@ namespace NANDTweaks.Patches
             {
                 if (___crouching && Plugin.crouchPatch.Value)
                 {
-                    Refs.charController.height = colHeight;
+                    Refs.charController.height = Mathf.Max(colHeight, Refs.charController.stepOffset + 0.1f);
                 }
                 else
                 {
-                    Refs.charController.height = ___initialHeight;
+                    Refs.charController.height = 1.1f;
                 }
             }
         }
