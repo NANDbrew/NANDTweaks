@@ -21,9 +21,19 @@ namespace NANDTweaks.Scripts
             Material refMat = AssetTools.bundle.LoadAsset<Material>("mission_label.mat");
             refMat.renderQueue = 2001;
 
+            var shaderName = refMat.shader.name;
+            //Debug.LogWarning("trying to refresh shader: " + shaderName + " in material " + m.name);
+            var newShader = Shader.Find(shaderName);
+            if (newShader != null)
+            {
+                refMat.shader = newShader;
+                //Debug.LogWarning("refreshed shader: " + shaderName + " in material " + m.name);
+
+            }
+
             //if (Plugin.looseLabels.Value)
             //{
-                string decalsTry1 = Path.Combine(firstTry, "decals.png");
+            string decalsTry1 = Path.Combine(firstTry, "decals.png");
                 //string decalsTry2 = Path.Combine(secondTry, "decals.png");
                 //decalTex = LoadTexture(File.Exists(decalsTry1) ? decalsTry1 : decalsTry2);
                 if (File.Exists(decalsTry1))
