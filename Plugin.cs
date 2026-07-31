@@ -13,7 +13,7 @@ namespace NANDTweaks
     {
         public const string PLUGIN_ID = "com.nandbrew.nandtweaks";
         public const string PLUGIN_NAME = "NANDTweaks";
-        public const string PLUGIN_VERSION = "1.7.4";
+        public const string PLUGIN_VERSION = "1.7.5";
 
         internal static ManualLogSource logSource;
         public static Plugin instance;
@@ -49,7 +49,7 @@ namespace NANDTweaks
         internal static ConfigEntry<KeyboardShortcut> rotateItemKey;
         internal static ConfigEntry<KeyboardShortcut> pushItemKey;
         internal static ConfigEntry<bool> crouchPatch;
-        internal static ConfigEntry<bool> anchorThrow;
+        //internal static ConfigEntry<bool> anchorThrow;
 
         private void Awake()
         {
@@ -79,7 +79,7 @@ namespace NANDTweaks
             camPatches = Config.Bind("----- Miscellaneous -----", "Camera tweaks", true, new ConfigDescription("Allow vertical camera movement in shipyard, adjust external boat camera to improve visibility of large ships"));
             albacoreArea = Config.Bind("----- Miscellaneous -----", "Albacore Area", true, new ConfigDescription("Add a region SouthEast of Albacore Town where Gold Albacore can be caught wild"));
             crouchPatch = Config.Bind("----- Miscellaneous -----", "Crouch patch", true, new ConfigDescription("Change the player's hitbox when crouching"));
-            anchorThrow = Config.Bind("----- Miscellaneous -----", "AnchorThrow", true, new ConfigDescription("Makes anchors throwable"));
+            //anchorThrow = Config.Bind("----- Miscellaneous -----", "AnchorThrow", true, new ConfigDescription("Makes anchors throwable"));
 
             bailingTweaks = Config.Bind("---- Water & Bailing ----", "Bailing Tweaks", true, new ConfigDescription("Adjust the minimum water level at which the bailing bucket works.\nAdjust the displayed water level in vanilla boats to be easier to interpret\nREQUIRES A RELOAD TO TAKE EFFECT"));
             waterText = Config.Bind("---- Water & Bailing ----", "Water Text", WaterText.None, new ConfigDescription("Show numeric water level when bailing"));
