@@ -1,7 +1,8 @@
 ﻿using HarmonyLib;
 using NANDTweaks.Scripts;
-using UnityEngine;
 using System.Collections.Generic;
+using System.Reflection;
+using UnityEngine;
 
 namespace NANDTweaks.Patches
 {
@@ -30,34 +31,30 @@ namespace NANDTweaks.Patches
                     }
                     else { Debug.LogWarning("nandtweaks: no triggers in asset bundle for port " + portIndex); }
                 }
-                // exclude outdoor offices
-                if (portIndex != 5 && portIndex != 24)
+                // skip 5 and 24 because they're outdoors
+                if (portIndex < PortOfficeTriggers.colSizes.Length && portIndex != 5 && portIndex != 24)
                 {
-                    AddInteriorTrigger(__instance.transform, portIndex);
+                    if (!initialized)
+                    {
+                        var trigger = refTrigger.AddComponent<InteriorEffectsTrigger>();
+                        trigger.doors = new GPButtonTrapdoor[0];
+                        trigger.semiIndoor = true;
+                        refTrigger.AddComponent<BoxCollider>().isTrigger = true;
+                        initialized = true;
+                    }
+
+                    if (PortOfficeTriggers.colSizes[portIndex] == Vector3.zero)
+                    {
+                        return;
+                    }
+                    GameObject interiorTrigger = UnityEngine.Object.Instantiate(refTrigger, __instance.transform.position, PortOfficeTriggers.triggerRotations[portIndex], __instance.transform.parent);
+                    interiorTrigger.name = "port interior trigger " + portIndex;
+
+                    interiorTrigger.transform.localPosition = PortOfficeTriggers.triggerLocs[portIndex];
+                    interiorTrigger.GetComponent<BoxCollider>().size = PortOfficeTriggers.colSizes[portIndex];
                 }
             }
         }
 
-        public static GameObject AddInteriorTrigger(Transform parent, int index)
-        {
-            if (!initialized)
-            {
-                var trigger = refTrigger.AddComponent<InteriorEffectsTrigger>();
-                trigger.doors = new GPButtonTrapdoor[0];
-                trigger.semiIndoor = true;
-                refTrigger.AddComponent<BoxCollider>().isTrigger = true;
-                initialized = true;
-            }
-            if (PortOfficeTriggers.colSizes[index] == Vector3.zero)
-            {
-                return null;
-            }
-            GameObject interiorTrigger = UnityEngine.Object.Instantiate(refTrigger, parent.position, PortOfficeTriggers.triggerRotations[index], parent.parent);
-            interiorTrigger.name = "port interior trigger " + index;
-
-            interiorTrigger.transform.localPosition = PortOfficeTriggers.triggerLocs[index];
-            interiorTrigger.GetComponent<BoxCollider>().size = PortOfficeTriggers.colSizes[index];
-            return interiorTrigger;
-        }
     }
 }
