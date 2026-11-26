@@ -20,10 +20,7 @@ namespace NANDTweaks.Patches
             {
                 ___fPressed = true;
             }
-            if (Plugin.hideLoading.Value)
-            {
-                __instance.StartCoroutine(FPatchWaiter(__instance));
-            }
+
         }
         [HarmonyPostfix]
         [HarmonyPatch("StartNewGame")]

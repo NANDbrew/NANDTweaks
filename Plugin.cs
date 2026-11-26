@@ -39,7 +39,7 @@ namespace NANDTweaks
         //internal static ConfigEntry<float> embarkHeight;
         internal static ConfigEntry<bool> skipDisclaimer;
         internal static ConfigEntry<bool> saveLoadState;
-        internal static ConfigEntry<bool> hideLoading;
+        //internal static ConfigEntry<bool> hideLoading;
         internal static ConfigEntry<bool> toggleDoors;
         internal static ConfigEntry<bool> mooringColor;
         internal static ConfigEntry<bool> camPatches;
@@ -49,7 +49,6 @@ namespace NANDTweaks
         internal static ConfigEntry<KeyboardShortcut> rotateItemKey;
         internal static ConfigEntry<KeyboardShortcut> pushItemKey;
         internal static ConfigEntry<bool> crouchPatch;
-        //internal static ConfigEntry<bool> anchorThrow;
 
         private void Awake()
         {
@@ -74,7 +73,7 @@ namespace NANDTweaks
             wheelCenter = Config.Bind("----- Miscellaneous -----", "Wheel centering", false, new ConfigDescription("Press 'Q' (or whatever you have that control bound to) while using the helm to center it"));
             noOutlines = Config.Bind("----- Miscellaneous -----", "No outlines", false, new ConfigDescription("Removes outlines on all interactable stuff, except for new mission goods"));
             skipDisclaimer = Config.Bind("----- Miscellaneous -----", "Skip disclaimer", true, new ConfigDescription("Skip the Early Access disclaimer"));
-            hideLoading = Config.Bind("----- Miscellaneous -----", "Hide loading", false, new ConfigDescription("Keep the screen black until the physics engine has settled", null, new ConfigurationManagerAttributes { IsAdvanced = true }));
+            //hideLoading = Config.Bind("----- Miscellaneous -----", "Hide loading", false, new ConfigDescription("Keep the screen black until the physics engine has settled", null, new ConfigurationManagerAttributes { IsAdvanced = true }));
             mooringColor = Config.Bind("----- Miscellaneous -----", "Recovery moorings color", false, new ConfigDescription("Paint dock moorings red at recovery locations\nREQUIRES A RELOAD TO TAKE EFFECT"));
             camPatches = Config.Bind("----- Miscellaneous -----", "Camera tweaks", true, new ConfigDescription("Allow vertical camera movement in shipyard, adjust external boat camera to improve visibility of large ships"));
             albacoreArea = Config.Bind("----- Miscellaneous -----", "Albacore Area", true, new ConfigDescription("Add a region SouthEast of Albacore Town where Gold Albacore can be caught wild"));
