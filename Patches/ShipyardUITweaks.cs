@@ -24,22 +24,24 @@ namespace NANDTweaks
             new Vector3(3.5f, 0.0f, 0f), // sails menu
             new Vector3(4.35f, -2.17f, 1.6f), // parts menu
             new Vector3(-3.5f, 0.4f, 0f), // "select mast" tip
-            new Vector3(11f, 6.0f, 9.48f), // sail type menu
-            new Vector3(4.85f, -0.5f, -0.31f), // add new sail
-            new Vector3(12.41f, 1.44f, 10.36f), // masts button
-            new Vector3(15.77f, 1.44f, 9.8f), // 'other' button
-            new Vector3(14.09f, 1.44f, 10.08f), // stays button
-            new Vector3(10.74f, 1.44f, 10.65f), // sails button
+            new Vector3(8.5f, 5.45f, 9.48f), // sail type menu
+            new Vector3(2.6f, -1.07f, -0.31f), // add new sail
+            new Vector3(12.16f, 1.184f, 10.36f), // masts button
+            new Vector3(14.64f, 1.18f, 9.8f), // 'other' button
+            new Vector3(13.41f, 1.16f, 10.08f), // stays button
+            new Vector3(10.9034f, 1.24f, 10.65f), // sails button
             new Vector3(-4.8f, -0.3f, -0.18f), // current order panel
-            //new Vector3(0f, -4.17f, 9.65f), // ship info textbox // y pos changed from -4.7 due to new (paused) text
+            new Vector3(15.03f, 4.45f, 10.73f), //clean hull button
+            new Vector3(15.0f, 3.39f, 10.69f), // repair button
             new Vector3(-15f, 10.8f, 10.15f), // exit button
             new Vector3(-15.8164f, -6.323f, 10.0311f), // money icon M
             new Vector3(-15.8164f, -6.323f, 10.0311f), // money icon A
             new Vector3(-15.8164f, -6.323f, 10.0311f), // money icon E
             new Vector3(-16.4264f, -6.42f, 8.6521f), // money light
-            new Vector3(15.77f, 2.7f, 9.8f), // overflow button from ShipyardExpansion
+            new Vector3(16.02f, 1.24f, 9.75f), // paint button
+            new Vector3(4.36f, -2.32f, 1.6f), // paint panel
         };
-
+        
         public static void UpdatePositions()
         {
             if (newPositions == null || startPositions == null || elements == null || newPositions.Length < elements.Length || startPositions.Length < elements.Length)
@@ -68,6 +70,11 @@ namespace NANDTweaks
                     newX = newPositions[i].x - startPositions[i].x;
                     newX *= (aspect - fourByThree) / ratio;
 
+                    if (i > 9 && i < 12)
+                    {
+                        newX -= elements[9].localPosition.x - startPositions[9].x;
+                    }
+
                     elements[i].localPosition = new Vector3(newX + startPositions[i].x, newPositions[i].y, newPositions[i].z);
                 }
                 else
@@ -80,7 +87,7 @@ namespace NANDTweaks
 
         [HarmonyPatch("Awake")]
         [HarmonyPostfix]
-        public static void AwakePatch(ShipyardUI __instance, GameObject ___sailMenu, GameObject ___newPartsMenu)
+        public static void AwakePatch(ShipyardUI __instance, GameObject ___paintMenu, GameObject ___partsMastsMenu, GameObject ___partsOtherMenu, GameObject ___sailMenu, GameObject ___newPartsMenu, TextMesh ___hullCleaningButtonText, TextMesh ___repairButtonText)
         {
             var firstChild = __instance.transform.GetChild(0);
             //var currentOrderPanel = firstChild.transform.Find("panel Current Order");
@@ -98,16 +105,15 @@ namespace NANDTweaks
                 firstChild.transform.Find("mode button Parts Stays"),
                 firstChild.transform.Find("mode button Sails"),
                 firstChild.transform.Find("panel Current Order"),
-                //currentOrderPanel.Find("shipyard ui button clean hull"),
-                //currentOrderPanel.Find("shipyard ui button confirm"),
-                //currentOrderPanel.Find("shipyard ui button cancel purchase"),
-                //firstChild.transform.Find("shipyard ui text box ship info"),
+                ___hullCleaningButtonText.transform.parent,
+                ___repairButtonText.transform.parent,
                 firstChild.transform.Find("shipyard ui button exit"),
                 firstChild.transform.Find("money icon M"),
                 firstChild.transform.Find("money icon A"),
                 firstChild.transform.Find("money icon E"),
                 firstChild.transform.Find("money light"),
-                //newButton,
+                firstChild.transform.Find("mode button Parts Paint"),
+                ___paintMenu.transform,
             };
 
             categoryButtons = new ShipyardButton[]
@@ -116,6 +122,7 @@ namespace NANDTweaks
                 firstChild.transform.Find("mode button Parts Masts").GetComponent<ShipyardButton>(),
                 firstChild.transform.Find("mode button Parts Other").GetComponent<ShipyardButton>(),
                 firstChild.transform.Find("mode button Parts Stays").GetComponent<ShipyardButton>(),
+                firstChild.transform.Find("mode button Parts Paint").GetComponent<ShipyardButton>(),
             };
 
             if (elements.Contains(null) || categoryButtons.Contains(null))
@@ -146,7 +153,7 @@ namespace NANDTweaks
                 return;
             }
 
-            if (categoryButtons.Length == 4)
+/*            if (categoryButtons.Length == 4)
             {
                 if (__instance.transform.GetChild(0).transform.Find("mode button Parts Extra") is Transform extraButton)
                 {
@@ -154,7 +161,7 @@ namespace NANDTweaks
                     elements = elements.AddToArray(extraButton);
                     startPositions = startPositions.AddToArray(extraButton.localPosition);
                 }
-            }
+            }*/
 
             UpdatePositions();
             RefreshCategoryButtons();
