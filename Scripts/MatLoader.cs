@@ -67,7 +67,8 @@ namespace NANDTweaks.Scripts
         {
             Material mat = new Material(source)
             {
-                mainTextureOffset = offset
+                mainTextureOffset = offset,
+                renderQueue = 2001
             };
             return mat;
         }
