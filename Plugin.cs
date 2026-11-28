@@ -13,7 +13,7 @@ namespace NANDTweaks
     {
         public const string PLUGIN_ID = "com.nandbrew.nandtweaks";
         public const string PLUGIN_NAME = "NANDTweaks";
-        public const string PLUGIN_VERSION = "1.7.5";
+        public const string PLUGIN_VERSION = "1.8.0";
 
         internal static ManualLogSource logSource;
         public static Plugin instance;
@@ -39,7 +39,6 @@ namespace NANDTweaks
         //internal static ConfigEntry<float> embarkHeight;
         internal static ConfigEntry<bool> skipDisclaimer;
         internal static ConfigEntry<bool> saveLoadState;
-        //internal static ConfigEntry<bool> hideLoading;
         internal static ConfigEntry<bool> toggleDoors;
         internal static ConfigEntry<bool> mooringColor;
         internal static ConfigEntry<bool> camPatches;
@@ -73,12 +72,10 @@ namespace NANDTweaks
             wheelCenter = Config.Bind("----- Miscellaneous -----", "Wheel centering", false, new ConfigDescription("Press 'Q' (or whatever you have that control bound to) while using the helm to center it"));
             noOutlines = Config.Bind("----- Miscellaneous -----", "No outlines", false, new ConfigDescription("Removes outlines on all interactable stuff, except for new mission goods"));
             skipDisclaimer = Config.Bind("----- Miscellaneous -----", "Skip disclaimer", true, new ConfigDescription("Skip the Early Access disclaimer"));
-            //hideLoading = Config.Bind("----- Miscellaneous -----", "Hide loading", false, new ConfigDescription("Keep the screen black until the physics engine has settled", null, new ConfigurationManagerAttributes { IsAdvanced = true }));
             mooringColor = Config.Bind("----- Miscellaneous -----", "Recovery moorings color", false, new ConfigDescription("Paint dock moorings red at recovery locations\nREQUIRES A RELOAD TO TAKE EFFECT"));
             camPatches = Config.Bind("----- Miscellaneous -----", "Camera tweaks", true, new ConfigDescription("Allow vertical camera movement in shipyard, adjust external boat camera to improve visibility of large ships"));
             albacoreArea = Config.Bind("----- Miscellaneous -----", "Albacore Area", true, new ConfigDescription("Add a region SouthEast of Albacore Town where Gold Albacore can be caught wild"));
             crouchPatch = Config.Bind("----- Miscellaneous -----", "Crouch patch", false, new ConfigDescription("Change the player's hitbox when crouching"));
-            //anchorThrow = Config.Bind("----- Miscellaneous -----", "AnchorThrow", true, new ConfigDescription("Makes anchors throwable"));
 
             bailingTweaks = Config.Bind("---- Water & Bailing ----", "Bailing Tweaks", true, new ConfigDescription("Adjust the minimum water level at which the bailing bucket works.\nAdjust the displayed water level in vanilla boats to be easier to interpret\nREQUIRES A RELOAD TO TAKE EFFECT"));
             waterText = Config.Bind("---- Water & Bailing ----", "Water Text", WaterText.None, new ConfigDescription("Show numeric water level when bailing"));
