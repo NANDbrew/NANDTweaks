@@ -12,23 +12,11 @@ namespace NANDTweaks.Patches
         [HarmonyPostfix]
         public static void Postfix(Tavern __instance) 
         {
-            int index = __instance.transform.root.GetComponent<IslandSceneryScene>().parentIslandIndex;
-            if (InnTriggers.triggerLocs.Keys.Contains(index))
-            {
-                AddInteriorTrigger(__instance.transform, index);
-            }
-            else
-            {
-                var trigger = __instance.gameObject.AddComponent<InteriorEffectsTrigger>();
-                trigger.doors = new GPButtonTrapdoor[0];
-                trigger.semiIndoor = true;
+            var reverb = __instance.gameObject.AddComponent<AudioReverbZone>();
+            reverb.reverbPreset = AudioReverbPreset.Livingroom;
+            reverb.minDistance = 2.5f;
+            reverb.maxDistance = 3.5f;
 
-                var reverb = __instance.gameObject.AddComponent<AudioReverbZone>();
-                reverb.reverbPreset = AudioReverbPreset.Livingroom;
-                reverb.minDistance = 2.5f;
-                reverb.maxDistance = 3.5f;
-
-            }
         }
         public static void AddInteriorTrigger(Transform parent, int index)
         {
